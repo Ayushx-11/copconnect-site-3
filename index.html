@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="India's most human-centred cyber safety movement. Bridging citizens, CCIOs, and law enforcement." />
+<title>CopConnect — Real Lives. Real Safety.</title>
+<link rel="icon" type="image/png" href="https://copconnect-new-site.vercel.app/images/copconnect-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --orange:#E8652A; --orange-mid:#F0783A; --orange-lt:#FAD5C2; --orange-pale:#FDF0E9;
+  --cream:#F5EFE6; --cream-dark:#EDE4D6; --ink:#1A1209; --ink-mid:#3D2B1F;
+  --muted:#7A6A5A; --white:#FFFFFF; --border:#E8DDD0; --green:#16A34A;
+  --maxw:1320px; --ease:cubic-bezier(.28,.11,.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;letter-spacing:-.01em}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:1000;height:52px;background:rgba(245,239,230,.72);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(232,221,208,.6);display:flex;align-items:center;justify-content:center}
+.nav-inner{width:100%;max-width:var(--maxw);padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:36px;width:auto;display:block}
+.nav-menu{display:flex;align-items:center;gap:2px}
+.nav-menu a{font-size:.79rem;font-weight:500;color:var(--ink-mid);padding:7px 13px;border-radius:980px;transition:color .2s}
+.nav-menu a:hover{color:var(--orange)}
+.nav-cta{background:var(--orange);color:#fff!important;padding:7px 17px!important;border-radius:980px;font-weight:600!important}
+.nav-cta:hover{background:#d4541c}
+.nav-burger{display:none;background:none;border:none;color:var(--ink);font-size:1.2rem}
+
+.section{padding:130px 22px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.center{text-align:center}
+.eyebrow{font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--orange);margin-bottom:14px}
+.section-lead{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.12;letter-spacing:-.03em;max-width:880px}
+.section-lead .o{color:var(--orange)}
+.subhead{font-size:clamp(1.05rem,1.6vw,1.4rem);color:var(--ink-mid);line-height:1.5;font-weight:500;max-width:640px;margin:20px auto 0}
+
+.btn{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.98rem;padding:13px 26px;border-radius:980px;border:none;transition:all .25s var(--ease)}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:#d4541c;transform:scale(1.03)}
+.btn-link{background:transparent;color:var(--orange);padding:13px 8px;font-weight:600}
+.btn-link:hover{text-decoration:underline}
+.btn-light{background:#fff;color:var(--orange)}
+.btn-light:hover{transform:scale(1.03)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{min-height:92vh;padding:130px 22px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,var(--orange-pale) 0%,transparent 55%),var(--cream)}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:980px;
+  padding:7px 16px;font-size:.8rem;font-weight:600;color:var(--ink-mid);margin-bottom:28px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.hero-pill .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.04em}
+.hero h1 .o{color:var(--orange)}
+.hero .subhead{margin-top:26px}
+.hero .btn-row{margin-top:36px;justify-content:center}
+.hero-visual{margin-top:70px;width:100%;max-width:980px;border-radius:28px;overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(232,101,42,.35),0 0 0 1px var(--border);position:relative;z-index:1}
+.hero-visual img{width:100%;height:auto;object-fit:cover}
+
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:64px auto 0;
+  background:#fff;border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 14px 40px -20px rgba(0,0,0,.12)}
+.stat{padding:30px 18px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat .n{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.6rem);font-weight:700;color:var(--orange);line-height:1}
+.stat .l{font-size:.8rem;color:var(--muted);margin-top:8px;font-weight:600}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(232,101,42,.28)}
+.card h4{font-size:1.12rem;margin-bottom:8px;color:var(--ink)}
+.card p{font-size:.92rem;color:var(--muted);line-height:1.6}
+.card .num{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;color:var(--orange-lt);line-height:1;margin-bottom:12px}
+
+.about-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.pillar{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:28px;transition:all .3s var(--ease)}
+.pillar:hover{background:var(--orange-pale);border-color:var(--orange-lt)}
+.pillar .ico{margin-bottom:14px;color:var(--orange)}
+.pillar .ico svg{width:30px;height:30px;display:block;stroke:var(--orange);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pillar h4{font-size:1rem;margin-bottom:6px}
+.pillar p{font-size:.85rem;color:var(--muted);line-height:1.55}
+
+.feature-band{background:var(--ink);border-radius:36px;padding:clamp(48px,6vw,90px);text-align:center;color:#fff;position:relative;overflow:hidden}
+.feature-band::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(232,101,42,.22) 0%,transparent 60%)}
+.feature-band>*{position:relative;z-index:1}
+.feature-band h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.05}
+.feature-band h2 .o{color:var(--orange-mid)}
+.feature-band p{color:rgba(255,255,255,.65);max-width:560px;margin:18px auto 0;font-size:1.05rem;line-height:1.55}
+
+.plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.vcard{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(0,0,0,.2)}
+.vthumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.vcard:hover .vthumb img{transform:scale(1.06)}
+.vplay{position:absolute;inset:0;margin:auto;width:46px;height:46px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.vdur{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:5px}
+.vbody{padding:16px 18px}
+.vtag{display:inline-block;background:var(--orange-pale);color:var(--orange);font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px}
+.vbody h4{font-size:.95rem;font-family:'Manrope';font-weight:700;line-height:1.35}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tier{background:#fff;border:1px solid var(--border);border-radius:24px;padding:34px 30px;position:relative;transition:all .3s var(--ease)}
+.tier:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(232,101,42,.28)}
+.tier.hot{border-color:var(--orange);background:var(--orange-pale)}
+.tier .badge{position:absolute;top:22px;right:22px;background:var(--orange);color:#fff;font-size:.66rem;font-weight:700;padding:4px 11px;border-radius:980px}
+.tier .kicker{font-size:.74rem;font-weight:700;color:var(--orange);letter-spacing:.03em}
+.tier h3{font-size:1.3rem;margin:6px 0 10px}
+.tier>p{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.perks{display:flex;flex-direction:column;gap:9px}
+.perk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-mid);font-weight:500}
+.perk::before{content:'✓';color:var(--green);font-weight:800}
+
+.impact-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px}
+.impact{background:var(--ink);border-radius:18px;padding:24px 18px;text-align:center}
+.impact .n{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;color:var(--orange-mid);line-height:1}
+.impact .l{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:7px}
+
+.comic{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.comic-cover{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.4)}
+.comic-cover img{width:100%}
+.comic-meta{display:flex;flex-direction:column;gap:10px;margin:22px 0 28px}
+.comic-meta div{font-size:.9rem;color:var(--ink-mid)}
+.comic-meta b{color:var(--ink)}
+
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tip{background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;transition:all .3s var(--ease)}
+.tip:hover{transform:translateY(-5px);border-color:var(--orange-lt);box-shadow:0 20px 44px -22px rgba(232,101,42,.25)}
+.tip .who{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--orange);margin-bottom:10px}
+.tip h3{font-size:1.08rem;margin-bottom:10px}
+.tip p{font-size:.9rem;color:var(--muted);line-height:1.6}
+.tip .quote{margin-top:16px;border-left:3px solid var(--orange);padding:8px 14px;font-size:.84rem;color:var(--ink-mid);font-style:italic;font-weight:500;background:var(--orange-pale);border-radius:0 10px 10px 0}
+
+.merch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.product{background:#fff;border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.product:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(0,0,0,.2)}
+.product-img{aspect-ratio:1;overflow:hidden;background:var(--cream-dark)}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.product:hover .product-img img{transform:scale(1.05)}
+.product-body{padding:18px 20px 22px}
+.product-body h4{font-size:.98rem;font-family:'Manrope';font-weight:700;margin-bottom:4px}
+.product-body small{color:var(--muted);font-size:.8rem;display:block;margin-bottom:14px;line-height:1.45}
+.product-foot{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--ink)}
+.add{background:var(--orange);color:#fff;border:none;padding:8px 16px;border-radius:980px;font-size:.82rem;font-weight:600;transition:background .2s}
+.add:hover{background:#d4541c}
+
+.venues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:50px 0 40px}
+.venue{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:24px;cursor:pointer;transition:all .25s var(--ease)}
+.venue:hover{border-color:var(--orange-lt)}
+.venue.on{border-color:var(--orange);background:var(--orange-pale)}
+.venue .ico{margin-bottom:12px;color:var(--orange)}
+.venue .ico svg{width:28px;height:28px;display:block;stroke:var(--orange);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.venue.on .ico svg{stroke:var(--orange)}
+.venue h4{font-size:.98rem;margin-bottom:5px}
+.venue p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.form-card{background:#fff;border:1px solid var(--border);border-radius:28px;padding:clamp(30px,4vw,52px)}
+.form-card h3{font-size:1.5rem;margin-bottom:6px}
+.form-card>p{color:var(--muted);font-size:.92rem;margin-bottom:30px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink-mid);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;
+  padding:13px 16px;font-size:.92rem;font-family:'Manrope';color:var(--ink);outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);background:#fff}
+.field textarea{resize:vertical;min-height:100px}
+.form-note{color:var(--muted);font-size:.78rem;margin-top:14px}
+
+.footer{background:var(--ink);padding:80px 22px 36px;color:#fff}
+.footer-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;gap:48px}
+.footer-brand .name{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;color:#fff}
+.footer-brand .name b{color:var(--orange-mid);font-weight:900}
+.footer-logo{height:48px;width:auto;display:block;filter:brightness(0) invert(1)}
+.footer-brand p{color:rgba(255,255,255,.4);font-size:.88rem;line-height:1.7;margin:16px 0;max-width:300px}
+.footer-brand .helpline{color:rgba(255,255,255,.35);font-size:.78rem}
+.footer-brand .helpline b{color:var(--orange-mid)}
+.socials{display:flex;gap:10px;margin-top:20px}
+.soc{width:36px;height:36px;background:rgba(255,255,255,.07);border-radius:9px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.85rem;transition:all .2s}
+.soc svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.soc:hover{background:var(--orange);color:#fff}
+.fcol h4{font-size:.88rem;font-family:'Manrope';font-weight:700;margin-bottom:16px}
+.fcol a{display:block;color:rgba(255,255,255,.4);font-size:.85rem;margin-bottom:10px;transition:color .2s}
+.fcol a:hover{color:var(--orange-mid)}
+.footer-bottom{max-width:var(--maxw);margin:50px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:rgba(255,255,255,.28);font-size:.78rem}
+
+.float-bot{position:fixed;bottom:26px;right:26px;z-index:998;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-bot .avatar{width:56px;height:56px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(232,101,42,.5);border:3px solid rgba(255,255,255,.35);cursor:pointer}
+.float-bot .avatar img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.float-bot .tip{position:absolute;bottom:68px;right:0;width:220px;background:#fff;border:1px solid var(--border);border-radius:16px 16px 4px 16px;padding:13px 16px;font-size:.8rem;font-weight:600;color:var(--ink-mid);line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:all .3s var(--ease);pointer-events:none}
+.float-bot:hover .tip{opacity:1;transform:none}
+.float-bot .tip b{color:var(--orange)}
+
+.family{background:var(--ink);border-radius:36px;padding:clamp(40px,5vw,72px);display:grid;grid-template-columns:1.4fr auto;gap:48px;align-items:center;position:relative;overflow:hidden}
+.family::before{content:'';position:absolute;right:0;top:0;bottom:0;width:340px;background:radial-gradient(circle at right,rgba(232,101,42,.14) 0%,transparent 70%)}
+.family>*{position:relative;z-index:1}
+.family h2{color:#fff;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.08}
+.family h2 .o{color:var(--orange-mid)}
+.family p{color:rgba(255,255,255,.6);line-height:1.65;max-width:520px;margin:16px 0 0;font-size:1.02rem}
+.family .btn-row{margin-top:28px}
+.family-bot{text-align:center}
+.family-bot img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.12)}
+.family-bot span{display:block;color:rgba(255,255,255,.4);font-size:.76rem;margin-top:12px;font-weight:600}
+@media(max-width:860px){.family{grid-template-columns:1fr}.family-bot{display:none}}
+
+@media(max-width:1080px){
+  .g4,.merch-grid{grid-template-columns:repeat(2,1fr)}
+  .impact-row{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .nav-menu{display:none}.nav-burger{display:block}
+  .section{padding:90px 20px}
+  .plat-grid,.tiers,.tips-grid,.about-pillars,.venues,.comic,.footer-grid,.frow{grid-template-columns:1fr}
+  .g4,.merch-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-band{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--border)}
+  .impact-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){.g4,.merch-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <img src="https://copconnect-new-site.vercel.app/images/copconnect-logo.png" alt="CopConnect — Information Sharing and Analysis Center" />
+    </a>
+    <div class="nav-menu">
+      <a href="#about">About</a><a href="#platform">Platform</a><a href="#learning">Learning</a>
+      <a href="#ccio">CCIO</a><a href="#tips">Safety Tips</a><a href="#merch">Merch</a><a href="#sessions">Book Session</a>
+      <a href="#platform" class="nav-cta">Portal Login</a>
+    </div>
+    <button class="nav-burger" aria-label="menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-pill"><span class="dot"></span>Active across India · Powered by ISAC Foundation</div>
+  <h1>Real People.<br/>Real Safety.<br/><span class="o">Real Change.</span></h1>
+  <p class="subhead">CopConnect bridges the gap between cyber victims and law enforcement — building a culture where every family, school, and community feels safe online.</p>
+  <div class="btn-row"><a href="#platform" class="btn btn-primary">Access the Portal →</a><a href="#sessions" class="btn btn-link">Book a Session ›</a></div>
+  <div class="hero-visual"><img src="https://copconnect-new-site.vercel.app/images/hero.png" alt="A young child using a tablet — cyber safety starts at home"/></div>
+  <div class="stats-band">
+    <div class="stat"><div class="n">1,446+</div><div class="l">Interventions</div></div>
+    <div class="stat"><div class="n">25K+</div><div class="l">Lives Protected</div></div>
+    <div class="stat"><div class="n">1,000+</div><div class="l">CCIOs Trained</div></div>
+    <div class="stat"><div class="n">2L+</div><div class="l">Indirect Reach</div></div>
+  </div>
+</header>
+
+<section class="section" id="about" style="background:var(--white)">
+  <div class="wrap center">
+    <div class="eyebrow reveal">About CopConnect</div>
+    <h2 class="section-lead reveal" style="margin:0 auto">Protecting the world <span class="o">from cyber crimes.</span></h2>
+    <p class="subhead reveal">CopConnect is India's most human-centred cyber safety movement. We believe cyber safety isn't a technology problem — it's a people problem. And people solve people problems together. Backed by ISAC Foundation and a national network of Cyber Crime Intervention Officers, every session we run and every CCIO we train points to one goal: a safer India.</p>
+    <div class="about-pillars">
+      <div class="pillar reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/><path d="M22 10v5"/></svg></div><h4>Schools</h4><p>Safe internet habits for every student from age 6 to 18.</p></div>
+      <div class="pillar reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 8h2M8 12h2M8 16h2"/></svg></div><h4>Corporates</h4><p>Employee cyber hygiene and fraud prevention at scale.</p></div>
+      <div class="pillar reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h4>RWAs</h4><p>Senior citizens and households protected from scams.</p></div>
+      <div class="pillar reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h4>Law Enforcement</h4><p>Direct bridges between citizens and cyber crime cells.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="platform" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="feature-band reveal">
+      <div class="eyebrow" style="color:var(--orange-mid)">Digital Platform</div>
+      <h2>One platform. <span class="o">Every community.</span></h2>
+      <p>The Scroll Control Platform connects citizens, CCIOs, and law enforcement in real time — making reporting easy, help fast, and safety accessible to all.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:28px"><a href="#platform" class="btn btn-light">Launch Platform →</a></div>
+    </div>
+    <div class="plat-grid">
+      <div class="card reveal"><div class="num">01</div><h4>Incident Reporting</h4><p>Report cyber crimes quickly and track your case with real-time updates from connected law enforcement.</p></div>
+      <div class="card reveal"><div class="num">02</div><h4>CCIO Directory</h4><p>Find your nearest trained Cyber Community Intelligence Officer for in-person support and guidance.</p></div>
+      <div class="card reveal"><div class="num">03</div><h4>Resource Hub</h4><p>Curated guides and advisories from ISAC Foundation and law enforcement on emerging cyber threats.</p></div>
+      <div class="card reveal"><div class="num">04</div><h4>Community Alerts</h4><p>Real-time alerts about active scams, phishing campaigns, and cyber threats in your neighbourhood.</p></div>
+      <div class="card reveal"><div class="num">05</div><h4>Family Safety Mode</h4><p>A shared dashboard for parents and children to monitor activity, set safety rules, and learn together.</p></div>
+      <div class="card reveal"><div class="num">06</div><h4>LEA Connect</h4><p>Direct, verified connection to law enforcement cyber cells. No confusion about who to call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="learning" style="background:var(--white)">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">Junior Certification</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Micro <span class="o">Video Learning Hub</span></h2>
+      <p class="subhead reveal">3–7 minute lessons that make cyber safety click — for every age, every background, every family.</p>
+    </div>
+    <div class="grid g4" style="margin-top:56px">
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=480&h=270&fit=crop&auto=format&q=75" alt="Strong passwords"/><div class="vplay">▶</div><div class="vdur">3:24</div></div><div class="vbody"><span class="vtag">Basics</span><h4>What is a Strong Password?</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=480&h=270&fit=crop&auto=format&q=75" alt="Phishing scam"/><div class="vplay">▶</div><div class="vdur">4:15</div></div><div class="vbody"><span class="vtag">Phishing</span><h4>Spot the Scam — Don't Get Hooked</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=480&h=270&fit=crop&auto=format&q=75" alt="Digital privacy"/><div class="vplay">▶</div><div class="vdur">5:02</div></div><div class="vbody"><span class="vtag">Privacy</span><h4>Think Before You Post</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1607706189992-eae578626c86?w=480&h=270&fit=crop&auto=format&q=75" alt="Kids online safety"/><div class="vplay">▶</div><div class="vdur">6:18</div></div><div class="vbody"><span class="vtag">For Kids</span><h4>Stranger Danger Goes Online Too</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=480&h=270&fit=crop&auto=format&q=75" alt="Parental controls"/><div class="vplay">▶</div><div class="vdur">4:44</div></div><div class="vbody"><span class="vtag">For Parents</span><h4>Parental Controls Made Easy</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1606166187734-a4cb74079037?w=480&h=270&fit=crop&auto=format&q=75" alt="Mobile payment fraud"/><div class="vplay">▶</div><div class="vdur">3:55</div></div><div class="vbody"><span class="vtag">Finance</span><h4>UPI & OTP Fraud — Protect Your Money</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=480&h=270&fit=crop&auto=format&q=75" alt="Cyberbullying awareness"/><div class="vplay">▶</div><div class="vdur">5:30</div></div><div class="vbody"><span class="vtag">Bullying</span><h4>Cyberbullying — Recognize & Report</h4></div></div>
+      <div class="vcard reveal"><div class="vthumb"><img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=480&h=270&fit=crop&auto=format&q=75" alt="Two-factor authentication"/><div class="vplay">▶</div><div class="vdur">7:00</div></div><div class="vbody"><span class="vtag">Advanced</span><h4>2FA & Account Security</h4></div></div>
+    </div>
+    <div class="feature-band reveal" style="margin-top:40px;text-align:left">
+      <h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">Junior Cyber Safety <span class="o">Certification</span></h2>
+      <p style="margin:16px 0 0">Complete 12 micro-modules, pass the assessment, and earn your certificate — recognised by CopConnect and partner schools across India. Made for students aged 8–18.</p>
+      <div class="btn-row" style="margin-top:26px"><a href="#learning" class="btn btn-light">Start Learning Free →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ccio" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">CCIO Program</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Become a Cyber Community <span class="o">Intelligence Officer</span></h2>
+      <p class="subhead reveal">CCIOs are community champions — trained people who bridge the gap between citizens and law enforcement at the grassroots level.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier reveal"><div class="kicker">Entry Level</div><h3>CCIO Associate</h3><p>For anyone who wants to protect their community. No tech background needed — just the will to make a difference.</p><div class="perks"><span class="perk">16-hour certification</span><span class="perk">Digital CCIO badge</span><span class="perk">Community resource kit</span><span class="perk">Monthly webinars</span><span class="perk">CCIO directory listing</span></div></div>
+      <div class="tier hot reveal"><span class="badge">Popular</span><div class="kicker">Most Popular</div><h3>CCIO Professional</h3><p>For educators, NGO workers, trainers and RWA leaders who want to run sessions and drive real, measurable impact.</p><div class="perks"><span class="perk">40-hour curriculum</span><span class="perk">Scroll Control access</span><span class="perk">Session facilitation kit</span><span class="perk">ISAC mentorship</span><span class="perk">Impact dashboard</span><span class="perk">LEA coordination</span></div></div>
+      <div class="tier reveal"><div class="kicker">NCC / Youth</div><h3>CCIO Cadet</h3><p>A special track for NCC cadets joining the 293+ NCC CCIOs already serving as cyber safety ambassadors.</p><div class="perks"><span class="perk">NCC-integrated curriculum</span><span class="perk">Campus ambassador role</span><span class="perk">Annual CCIO Meetup invite</span><span class="perk">Service credit recognition</span></div></div>
+    </div>
+    <div class="center reveal" style="margin-top:40px"><a href="#sessions" class="btn btn-primary">Apply to Become a CCIO →</a></div>
+    <div class="impact-row reveal">
+      <div class="impact"><div class="n">1,000+</div><div class="l">CCIOs Trained</div></div>
+      <div class="impact"><div class="n">293</div><div class="l">NCC Cadets as CCIOs</div></div>
+      <div class="impact"><div class="n">222+</div><div class="l">Awareness Sessions</div></div>
+      <div class="impact"><div class="n">1,446+</div><div class="l">Total Interventions</div></div>
+      <div class="impact"><div class="n">2 Lakh+</div><div class="l">Indirect Beneficiaries</div></div>
+      <div class="impact"><div class="n">25,455+</div><div class="l">Direct Beneficiaries</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comics" style="background:var(--white)">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:56px">
+      <div class="eyebrow reveal">Cyber Safety Comics</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Stories That <span class="o">Save Lives</span></h2>
+    </div>
+    <div class="comic reveal">
+      <div class="comic-cover"><img src="https://copconnect-new-site.vercel.app/images/comic-omg-cover.jpg" alt="OMG! Like Literally Blackmailed comic cover"/></div>
+      <div>
+        <div class="eyebrow">Sextortion Awareness · Teen Edition</div>
+        <h3 style="font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1">"OMG! Like Literally <span class="o">Blackmailed</span>"</h3>
+        <p style="color:var(--muted);line-height:1.6;margin-top:14px">A high-school girl chases social-media fame and ends up trapped in a sextortion plot. A real story — told the way teens actually read.</p>
+        <div class="comic-meta">
+          <div><b>Made for</b> — Teens 13+ & parents</div>
+          <div><b>Format</b> — Full-colour graphic novel</div>
+          <div><b>Themes</b> — Sexting · Online blackmail · Chat-trap patterns</div>
+        </div>
+        <a href="https://pages.razorpay.com/pl_O9vewWwWlOlmWC/view" class="btn btn-primary" target="_blank" rel="noreferrer">Book Your Copy →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tips" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">CopBot's Safety Guide</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Cyber Safety Tips <span class="o">for Everyone</span></h2>
+      <p class="subhead reveal">Your friendly neighbourhood CopBot shares what every family needs to know to stay safe online.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip reveal"><div class="who">For Kids & Teens</div><h3>Your Digital Footprint Never Disappears</h3><p>Everything you post, share, or send leaves a trace. Ask yourself: would I be okay if Mum, Dad, or my teacher saw this?</p><div class="quote">"Once it's online, it's online forever. Think before you type!"</div></div>
+      <div class="tip reveal"><div class="who">For Families Together</div><h3>Parents & Kids: One Safety Team</h3><p>Families that talk openly about online experiences are far better protected. Set a weekly "digital check-in" at home.</p><div class="quote">"When families stay connected, scammers stay out!"</div></div>
+      <div class="tip reveal"><div class="who">For Parents</div><h3>Know Your Child's Digital World</h3><p>You wouldn't let a stranger walk into your home. Don't let them into your child's phone. Learn the apps they use.</p><div class="quote">"Awareness, not surveillance. Trust is your best parental control."</div></div>
+      <div class="tip reveal"><div class="who">Password Safety</div><h3>Passwords: Your First Line of Defence</h3><p>Use a different password for every account. Enable two-factor authentication everywhere. Use a password manager.</p><div class="quote">"123456 is not a password. Neither is your birthday!"</div></div>
+      <div class="tip reveal"><div class="who">UPI & Finance</div><h3>Never Share Your OTP — Ever</h3><p>No bank, no UPI app, and no police officer will ever ask for your OTP or PIN on a call. If they do — hang up immediately.</p><div class="quote">"Real cops never ask for your OTP. That's how you spot fraud."</div></div>
+      <div class="tip reveal"><div class="who">Reporting Cyber Crime</div><h3>Know How to Report — Act Fast</h3><p>Been a victim? Call Cyber Crime Helpline 1930 or visit cybercrime.gov.in. The sooner you report, the better.</p><div class="quote">"You are not alone. CopConnect walks with you every step."</div></div>
+    </div>
+    <div class="family reveal" style="margin-top:48px">
+      <div>
+        <div class="eyebrow" style="color:var(--orange-mid)">Family Safety Mode</div>
+        <h2>Parents & Kids on the <span class="o">Same Platform</span></h2>
+        <p>CopConnect's Family Safety Mode brings parents and children onto a unified cyber safety dashboard. Learn together, set digital boundaries together, and build a home that's truly cyber-safe — because the internet doesn't end at the front door.</p>
+        <div class="btn-row"><a href="#platform" class="btn btn-light">Set Up Family Mode →</a><a href="#learning" class="btn btn-link" style="color:#fff">Learn Together ›</a></div>
+      </div>
+      <div class="family-bot">
+        <img src="https://copconnect-new-site.vercel.app/images/copbot-full.png" alt="Family CopBot"/>
+        <span>Family CopBot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="merch" style="background:var(--white)">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">Merch Store</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Wear Cyber Safety. <span class="o">Spread the Culture.</span></h2>
+      <p class="subhead reveal">Every purchase funds a free cyber awareness session for an underserved community. Merchandise with a mission — bridging the gap, one product at a time.</p>
+    </div>
+    <div class="merch-grid">
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-classic.jpg" alt="Cyber Defender Classic"/></div><div class="product-body"><h4>Cyber Defender — Classic</h4><small>Black tee · Green code-style print.</small><div class="product-foot"><span class="price">₹799</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-circuit.jpg" alt="Cyber Defender Cap"/></div><div class="product-body"><h4>Cyber Defender — Cap</h4><small>Black snapback · Embroidered shield logo.</small><div class="product-foot"><span class="price">₹599</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-badge.jpg" alt="Cyber Defender Bottle"/></div><div class="product-body"><h4>Cyber Defender — Bottle</h4><small>Insulated steel · 750ml · Shield print.</small><div class="product-foot"><span class="price">₹699</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-anime.jpg" alt="Cyber Defender Starter Kit"/></div><div class="product-body"><h4>Cyber Defender — Starter Kit</h4><small>Backpack · Bottle · Mug · Notebook · Pen.</small><div class="product-foot"><span class="price">₹2,499</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-green.jpg" alt="Every Click Counts Folk"/></div><div class="product-body"><h4>Every Click Counts — Folk</h4><small>White tee · Indian folk art × cyber print.</small><div class="product-foot"><span class="price">₹849</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-red.jpg" alt="Oriental Experience Anime"/></div><div class="product-body"><h4>Oriental Experience — Anime</h4><small>Black tee · Anime × cyber print.</small><div class="product-foot"><span class="price">₹849</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-multi.jpg" alt="Oriental Experience Womens"/></div><div class="product-body"><h4>Oriental Experience — Women's</h4><small>Black tee · Anime × cyber print.</small><div class="product-foot"><span class="price">₹849</span><button class="add">Add to Bag</button></div></div></div>
+      <div class="product reveal"><div class="product-img"><img src="https://copconnect-new-site.vercel.app/merch/tee-folk.jpg" alt="Cyber Defender Tech Bundle"/></div><div class="product-body"><h4>Cyber Defender — Tech Bundle</h4><small>Sleeve · Headphones · AirPods · USB · Kit.</small><div class="product-foot"><span class="price">₹4,999</span><button class="add">Add to Bag</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sessions" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">Book a Session</div>
+      <h2 class="section-lead reveal" style="margin:0 auto">Request a <span class="o">Cyber Awareness</span> Session</h2>
+      <p class="subhead reveal">Our CCIOs come to you. Choose your venue type and we'll match you with a trained officer for a session made for your community.</p>
+    </div>
+    <div class="venues reveal">
+      <div class="venue on" onclick="pickVenue(this)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 8h2M8 12h2M8 16h2"/></svg></div><h4>Corporate</h4><p>Employee cyber hygiene & fraud prevention</p></div>
+      <div class="venue" onclick="pickVenue(this)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/><path d="M22 10v5"/></svg></div><h4>School / College</h4><p>Student safety, social media, cyberbullying</p></div>
+      <div class="venue" onclick="pickVenue(this)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h4>RWA / Housing Society</h4><p>Senior scam prevention, UPI fraud, home safety</p></div>
+      <div class="venue" onclick="pickVenue(this)"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></div><h4>Other / NGO / Govt</h4><p>Custom sessions for any community</p></div>
+    </div>
+    <div class="form-card reveal">
+      <h3>Session Request Form</h3>
+      <p>Fill in the details and a CopConnect coordinator will reach you within 48 hours.</p>
+      <div class="frow">
+        <div class="field"><label>Contact Person Name *</label><input placeholder="Your full name"/></div>
+        <div class="field"><label>Organisation / Institution *</label><input placeholder="Company / School / RWA name"/></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Mobile Number *</label><input type="tel" placeholder="+91"/></div>
+        <div class="field"><label>Email Address *</label><input type="email" placeholder="you@organisation.com"/></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>City / Location *</label><input placeholder="Bengaluru, Mumbai…"/></div>
+        <div class="field"><label>Expected Audience Size</label><select><option>Select range</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Preferred Date</label><input type="date"/></div>
+        <div class="field"><label>Session Format</label><select><option>In-person</option><option>Virtual / Online</option><option>Hybrid</option></select></div>
+      </div>
+      <div class="field"><label>Primary Topic of Interest</label><select><option>General Cyber Safety & Hygiene</option><option>UPI / Financial Fraud Prevention</option><option>Social Media Safety & Privacy</option><option>Cyberbullying Awareness</option><option>Senior Citizen Cyber Safety</option><option>Child Online Protection</option><option>Phishing & Scam Awareness</option><option>Incident Reporting & LEA Connect</option></select></div>
+      <div class="field"><label>Special Requirements or Notes</label><textarea placeholder="Tell us about your audience, specific concerns, accessibility needs…"></textarea></div>
+      <button class="btn btn-primary" style="padding:15px 38px;font-size:1rem">Submit Session Request →</button>
+      <p class="form-note"><svg viewBox="0 0 24 24" style="width:13px;height:13px;display:inline-block;vertical-align:-1px;stroke:var(--muted);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-right:5px"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your information is secure. Sessions are subsidised for schools and NGOs.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="https://copconnect-new-site.vercel.app/images/copconnect-logo.png" alt="CopConnect — Information Sharing and Analysis Center" />
+      <p>Bridging the gap between cyber victims and law enforcement. Building a culture of cyber safety, one community at a time.</p>
+      <p class="helpline">Powered by ISAC Foundation<br/>Cyber Crime Helpline: <b>1930</b></p>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+        <a href="#" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7"/></svg></a>
+        <a href="#" class="soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a0 0 0 0 1 0 0Z"/></svg></a>
+        <a href="#" class="soc" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></svg></a>
+        <a href="#" class="soc" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m11 9 4 3-4 3V9Z"/></svg></a>
+      </div>
+    </div>
+    <div class="fcol"><h4>Platform</h4><a href="#platform">Scroll Control Portal</a><a href="#platform">Report Cyber Crime</a><a href="#platform">CCIO Directory</a><a href="#platform">Alert Network</a><a href="#platform">Family Safety Mode</a></div>
+    <div class="fcol"><h4>Programs</h4><a href="#ccio">Become a CCIO</a><a href="#learning">Micro Video Learning</a><a href="#learning">Junior Certification</a><a href="#comics">Cyber Safety Comics</a><a href="#sessions">Book a Session</a><a href="#merch">Merchandise</a></div>
+    <div class="fcol"><h4>About</h4><a href="#about">Our Mission</a><a href="#about">Impact Numbers</a><a href="#">ISAC Foundation</a><a href="#">CCIO Meetup 2026</a><a href="#">Contact Us</a><a href="#">Privacy Policy</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CopConnect / ISAC Foundation. All rights reserved.</p>
+    <p>Resilience begins with awareness. <svg viewBox="0 0 24 24" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;stroke:var(--orange-mid);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z"/></svg></p>
+  </div>
+</footer>
+
+<div class="float-bot">
+  <div class="avatar"><img src="https://copconnect-new-site.vercel.app/images/copbot.png" alt="CopBot"/></div>
+  <div class="tip"><b>CopBot says:</b><br/><span id="floatTip">Never share your OTP — not even with someone claiming to be police!</span></div>
+</div>
+
+<script>
+function pickVenue(el){
+  document.querySelectorAll('.venue').forEach(v=>v.classList.remove('on'));
+  el.classList.add('on');
+}
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+var tips=['Never share your OTP — not even with someone claiming to be police!','Check the sender email carefully before clicking any link.',"Too good to be true? It is. It's a scam.",'Talk to your family about what you do online today.','Cyber crime? Call 1930 immediately — every minute counts.','Enable 2FA on all your important accounts right now.'];
+var idx=0;
+setInterval(function(){ idx=(idx+1)%tips.length; document.getElementById('floatTip').textContent=tips[idx]; },4500);
+</script>
+</body>
+</html>
